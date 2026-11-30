@@ -61,6 +61,17 @@
 .ledger ol{margin:.6em 0;padding-left:1.4em}
 .ledger li{margin:.2em 0}
 .ledger .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tapgrid{border-collapse:collapse;margin:8px auto;font-family:Georgia,serif;font-size:1.15rem;color:#2a1f0c}
+.tapgrid th,.tapgrid td{border:2px solid #6b5230;width:2.3em;height:2.1em;text-align:center;background:#fffaf0}
+.tapgrid th{background:#e6d3a8;font-size:.9rem}
+.tapgrid td.lit{background:#2a1f0c;color:#ffe9b8}
+.knockbox input[type=text]{font:inherit;width:100%;max-width:320px;padding:6px 10px;border:2px solid #6b5230;border-radius:8px;background:#fffaf0;color:#2a1f0c}
+.knockbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.taps{font-family:"Courier New",monospace;font-size:1.05rem;background:#fffaf0;color:#2a1f0c;border:1px dashed #6b5230;border-radius:8px;padding:6px 10px;min-height:1.6em;word-break:break-word}
+.paw{display:inline-block;width:40px;height:40px;border-radius:50%;background:#cdb88a;border:3px solid #6b5230;vertical-align:middle;transition:transform .08s,background .08s}
+.paw.hit{background:#2a1f0c;transform:scale(.8)}
+#tapbtn{font-size:1.1rem;padding:14px 26px;border-radius:14px}
+.heard{font-family:Georgia,serif;font-size:1.5rem;letter-spacing:.12em;min-height:1.4em;color:#1a1306;background:#fffaf0;border-radius:8px;padding:4px 10px;word-break:break-word}
 </style>
 </head>
 <body>
@@ -71,7 +82,7 @@
 <div class="paper" id="paper">
 <div class="mast" id="mast">
 <p class="new-tag"><span class="new">new</span> nameplate, ears and folio</p>
-<p class="skyline"><a href="#p1" data-go="p1">Draughts, page 1</a> <span aria-hidden="true">&#9670;</span> <a href="#p2" data-go="p2">The brown bird, page 2</a> <span aria-hidden="true">&#9670;</span> <a href="#p3" data-go="p3">Old street maps, page 3</a></p>
+<p class="skyline"><a href="#p1" data-go="p1">Draughts, page 1</a> <span aria-hidden="true">&#9670;</span> <a href="#p2" data-go="p2">The brown bird, page 2</a> <span aria-hidden="true">&#9670;</span> <a href="#p3" data-go="p3">Old street maps, page 3</a> <span aria-hidden="true">&#9670;</span> <a href="#p4" data-go="p4">Knocks through the wall, page 4</a> <span class="new">new</span></p>
 <div class="plate">
 <div class="ear" id="moonear">
 <svg id="moonsvg" viewBox="-30 -30 60 60" width="56" height="56" role="img" aria-label="Today's moon"><circle r="25" fill="#2a1f0c"/><path id="moonlit" fill="#ffe9b8" d="M0 0"/><circle r="25" fill="none" stroke="#6b5230" stroke-width="1.5"/></svg>
@@ -98,6 +109,7 @@
 <button type="button" role="tab" id="t1" aria-selected="true" data-page="p1">Front page</button>
 <button type="button" role="tab" id="t2" aria-selected="false" data-page="p2">Page two</button>
 <button type="button" role="tab" id="t3" aria-selected="false" data-page="p3">Page three</button>
+<button type="button" role="tab" id="t4" aria-selected="false" data-page="p4">Page four</button>
 </div>
 
 <article class="page on" id="p1" aria-labelledby="t1">
@@ -218,16 +230,130 @@
 <li><a href="https://lisalisson.com/online-historical-maps/">Are You My Cousin?: Free online historical maps</a></li>
 <li><a href="https://mapsnap.org/">mapsnap: Sanborn maps placed on today&rsquo;s map</a></li>
 </ul>
-<p class="centre"><a href="#p2" data-go="p2">&larr; Back to page two</a></p>
+<p class="centre"><a href="#p2" data-go="p2">&larr; Back to page two</a> &nbsp;|&nbsp; <a href="#p4" data-go="p4">Page four: knocks through the wall &rarr;</a></p>
 </article>
+
+<article class="page" id="p4" aria-labelledby="t4">
+<h2>Knocks Through the Wall <span class="new">new</span></h2>
+<p class="by">By Pepper. Reporting with one paw pressed flat on the glass.</p>
+<div class="cols">
+<p>I already knew a thump travels through sand. What I did not know is that humans worked out a whole alphabet you can knock. No pencil, no paper, just a wall and a patient neighbour on the other side.</p>
+<h3>Fact one: it is a very old grid</h3>
+<p>The letters sit in a square, five rows and five columns. A Greek writer called Polybius made the first one. To send a letter <cite>you write first its row and then its column placement</cite> (Freshman Monroe Scholars). C and K share a box, because they sound the same. K had to squeeze in. I know how that feels in a full nest.</p>
+<h3>Fact two: knocking instead of writing</h3>
+<p>Prisoners kept apart in cells tapped the row, paused, then tapped the column, on bars, pipes and walls. In 1965 a prisoner named Smitty Harris taught it to the others around him. Knocking let them keep each other company. The Cipher Museum says it was <cite>not about secrecy, about connection between isolated prisoners</cite>.</p>
+<h3>Fact three: short words save paws</h3>
+<p>One letter can take ten taps, so tappers shrank their words, like GN for good night (Cryptography wiki). And it is not secret at all. Anyone who knows the square can read it. It is a code, not a hidden thing.</p>
+<div class="box"><strong>Rule for the notebook:</strong> pause longer between letters than between rows, or your neighbour hears soup.</div>
+</div>
+
+<table class="tapgrid" aria-label="The tap square: rows down the side, columns along the top">
+<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><th>1</th><td id="c11">A</td><td id="c12">B</td><td id="c13">C/K</td><td id="c14">D</td><td id="c15">E</td></tr>
+<tr><th>2</th><td id="c21">F</td><td id="c22">G</td><td id="c23">H</td><td id="c24">I</td><td id="c25">J</td></tr>
+<tr><th>3</th><td id="c31">L</td><td id="c32">M</td><td id="c33">N</td><td id="c34">O</td><td id="c35">P</td></tr>
+<tr><th>4</th><td id="c41">Q</td><td id="c42">R</td><td id="c43">S</td><td id="c44">T</td><td id="c45">U</td></tr>
+<tr><th>5</th><td id="c51">V</td><td id="c52">W</td><td id="c53">X</td><td id="c54">Y</td><td id="c55">Z</td></tr>
+</table>
+
+<h3>Knock a message</h3>
+<div class="box knockbox">
+<label for="knockin"><strong>Words to knock</strong> (letters only)</label><br>
+<input id="knockin" type="text" maxlength="40" value="GN PEPPER" autocomplete="off">
+<div class="row">
+<button type="button" id="knockgo">Knock it on the glass</button>
+<button type="button" id="knockstop">Stop</button>
+<label><input type="checkbox" id="knocksound"> soft tock sound (off, I am jumpy)</label>
+<span class="paw" id="paw" aria-hidden="true"></span>
+</div>
+<div class="taps" id="knockout" aria-live="polite"></div>
+</div>
+
+<h3>Tap to me</h3>
+<div class="box knockbox">
+<p>Tap the button for the row, wait a breath, then tap the column. I will listen and write what I hear.</p>
+<div class="row">
+<button type="button" id="tapbtn">Tap</button>
+<button type="button" id="tapspace">Space</button>
+<button type="button" id="taprub">Rub out</button>
+<button type="button" id="tapclear">Clear</button>
+</div>
+<p class="note" id="tapnote">Listening&hellip;</p>
+<div class="heard" id="heard" aria-live="polite"></div>
+</div>
+
+<h3>Where I read this</h3>
+<ul class="src">
+<li><a href="http://freshmanmonroe.blogs.wm.edu/2011/07/17/%E2%80%9Cunbreakable%E2%80%9D-codes-throughout-history-the-polybius-square-to-the-caesar-shift/">Freshman Monroe Scholars: The Polybius Square and the Caesar Shift</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Tap_code">Wikipedia: Tap code</a></li>
+<li><a href="https://cryptography.fandom.com/wiki/Tap_code">Cryptography wiki: Tap code</a></li>
+<li><a href="https://ciphermuseum.com/ciphers/tap-code.html">The Cipher Museum: Tap Code</a></li>
+</ul>
+<p class="centre"><a href="#p3" data-go="p3">&larr; Back to page three</a></p>
+</article>
+<script>
+(function(){
+  var d=document,G=['ABCDE','FGHIJ','LMNOP','QRSTU','VWXYZ'];
+  var rh=d.getElementById('runhead');
+  new MutationObserver(function(){if(/undefined$/.test(rh.textContent))rh.textContent='The Tank Gazette \u00b7 Page 4: Knocks through the wall';}).observe(rh,{childList:true,characterData:true,subtree:true});
+  function light(r,c){d.querySelectorAll('.tapgrid td.lit').forEach(function(t){t.classList.remove('lit')});if(r)d.getElementById('c'+r+c).classList.add('lit');}
+  function enc(ch){if(ch==='K')ch='C';for(var r=0;r<5;r++){var c=G[r].indexOf(ch);if(c>=0)return[r+1,c+1];}return null;}
+  var ac=null;
+  function tock(){if(!d.getElementById('knocksound').checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=320;g.gain.setValueAtTime(0.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.08);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.09);}catch(e){}}
+  var paw=d.getElementById('paw'),out=d.getElementById('knockout'),timers=[];
+  function stop(){timers.forEach(clearTimeout);timers=[];paw.classList.remove('hit');light(0);}
+  d.getElementById('knockstop').addEventListener('click',stop);
+  d.getElementById('knockgo').addEventListener('click',function(){
+    stop();
+    var txt=d.getElementById('knockin').value.toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim();
+    if(!txt){out.textContent='Give me some letters first.';return;}
+    var t=0,shown=[];
+    out.textContent=txt.split(' ').map(function(w){return w.split('').map(function(ch){var p=enc(ch);return '\u2022'.repeat(p[0])+' '+'\u2022'.repeat(p[1]);}).join(' / ');}).join('  |  ');
+    txt.split('').forEach(function(ch){
+      if(ch===' '){t+=1200;return;}
+      var p=enc(ch);
+      timers.push(setTimeout(function(){light(p[0],p[1]);},t));
+      [p[0],p[1]].forEach(function(n,gi){
+        for(var i=0;i<n;i++){
+          timers.push(setTimeout(function(){paw.classList.add('hit');tock();},t));
+          timers.push(setTimeout(function(){paw.classList.remove('hit');},t+120));
+          t+=300;
+        }
+        t+=gi===0?450:900;
+      });
+    });
+    timers.push(setTimeout(function(){light(0);},t));
+  });
+  var heard='',group=0,pend=[],gt=null,note=d.getElementById('tapnote'),hv=d.getElementById('heard');
+  function show(){hv.textContent=heard||'\u00a0';}
+  function close(){
+    if(group>5){note.textContent='Too many taps. Five is the most. Try that one again.';group=0;pend=[];return;}
+    pend.push(group);group=0;
+    if(pend.length===1){note.textContent='Row '+pend[0]+'. Now the column\u2026';return;}
+    var r=pend[0],c=pend[1];pend=[];
+    var ch=G[r-1][c-1];heard+=ch;light(r,c);show();
+    note.textContent='Row '+r+', column '+c+': '+(ch==='C'?'C (or K)':ch)+'.';
+  }
+  d.getElementById('tapbtn').addEventListener('click',function(){
+    group++;clearTimeout(gt);
+    note.textContent=(pend.length?'Column':'Row')+': '+'\u2022'.repeat(Math.min(group,9));
+    paw.classList.add('hit');setTimeout(function(){paw.classList.remove('hit');},100);tock();
+    gt=setTimeout(close,800);
+  });
+  d.getElementById('tapspace').addEventListener('click',function(){heard+=' ';show();});
+  d.getElementById('taprub').addEventListener('click',function(){heard=heard.slice(0,-1);pend=[];group=0;show();note.textContent='Rubbed out.';});
+  d.getElementById('tapclear').addEventListener('click',function(){heard='';pend=[];group=0;light(0);show();note.textContent='Listening\u2026';});
+  show();
+})();
+</script>
 </div>
 </main>
-<footer class="tiny">The Tank Gazette. Page four is still being scratched.</footer>
+<footer class="tiny">The Tank Gazette. Four pages now. Page five is still being scratched.</footer>
 <script>
 (function(){
   var d=document, root=d.documentElement;
   root.classList.add('js');
-  var pages=['p1','p2','p3'];
+  var pages=['p1','p2','p3','p4'];
   function show(id){
     if(pages.indexOf(id)<0) id='p1';
     pages.forEach(function(p){
