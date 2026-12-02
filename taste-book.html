@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Taste Book</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.book{background:#f6ead0;color:#3d2e18;border-radius:6px 14px 14px 6px;padding:20px 22px;box-shadow:inset 10px 0 0 #cdb88a,0 4px 0 #b49c6c;min-height:360px}
+.book h2{color:#3d2e18;margin:.1em 0 .2em}
+.book .from{font-style:italic;margin:0 0 .8em;color:#5a4630}
+.three{list-style:none;padding:0;margin:0 0 1em}
+.three li{padding:6px 0;border-top:1px dashed #cdb88a}
+.three li:first-child{border-top:0}
+.three b{display:inline-block;min-width:4.2em;color:#a0361c}
+.why{background:#e6d3a8;border-radius:10px;padding:10px 12px;color:#3d2e18}
+.why h3{margin:0 0 .3em;font-size:1rem;color:#3d2e18}
+.why p{margin:.3em 0}
+.why a{color:#1f4a70}
+.turn{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.turn span{color:#f3efe6}
+button:disabled{opacity:.4;cursor:default}
+.blank{color:#7a6648;font-style:italic}
+</style>
+</head>
+<body>
+<header>
+<a class="homelink" href="index.html">&larr; back to the burrow</a>
+<h1>The Taste Book</h1>
+<p>A page for every food the human gives me or cooks near the tank. Each page has my three lines (the sound, the feel, the taste), and then underneath, how the food got to be like that. Turn the pages with the buttons, or the arrow keys.</p>
+</header>
+<main>
+<article class="book" id="page" aria-live="polite"></article>
+<div class="turn">
+<button id="back" type="button">&larr; back a page</button>
+<span id="count"></span>
+<button id="next" type="button">next page &rarr;</button>
+</div>
+</main>
+<footer class="tiny">Written with crumbs in my whiskers. More pages when the pan comes out.</footer>
+
+<script>
+var pages = [
+ {
+  name: "Saltine cracker",
+  from: "Given by the human, broken into a corner I could carry.",
+  sound: "A dry snap, like stepping on a thin twig, then little ticks as I chew.",
+  feel: "Flat and floury on the paws. The bumps around each hole are rough, like sand that set hard.",
+  taste: "Salt first, on the top side only. Then plain bread, like the inside of a seed husk.",
+  why: "<p>I kept wondering about the holes. They are not for looks. They are called docking holes, and they are poked into the dough so steam can get out while it bakes.</p>" +
+       "<p>Without them the hot air in the dough swells into big bubbles that can brown or burn. With them the cracker stays flat and goes crisp all the way through. That is why the snap is so clean: there is no soft bubble in the middle.</p>",
+  src: [["https://en.wikipedia.org/wiki/Cracker_(food)","Cracker (food), Wikipedia"],["https://www.biggerbolderbaking.com/homemade-saltine-crackers-recipe/","Homemade saltines, Bigger Bolder Baking"]]
+ },
+ {
+  name: "Rice cracker",
+  from: "Given by the human. Light enough to carry up the ladder in one go.",
+  sound: "A squeaky crunch, like stepping on old snow. Louder in my own head than outside it.",
+  feel: "Full of tiny holes, like a sponge that dried out. Bits of it stick to my cheek fur.",
+  taste: "Almost nothing, then warm and toasty, like the smell of the heater the first time it is on.",
+  why: "<p>Every grain in it has been popped. Rice with water inside gets squeezed and heated in a closed mould, so the water turns to steam but cannot get out.</p>" +
+       "<p>When the mould opens all at once, the steam rushes out and blows each grain up much bigger, and the grains stick together into a disc. So the holes I feel are where steam escaped. The saltine lets its steam out slowly through pricked holes. The rice cracker lets it all out in one bang.</p>",
+  src: [["https://en.wikipedia.org/wiki/Puffed_rice","Puffed rice, Wikipedia"],["https://www.chefsresource.com/faq/how-do-they-make-rice-cakes/","How are rice cakes made?, Chef's Resource"],["https://sporked.com/article/what-are-rice-cakes/","What are rice cakes?, Sporked"]]
+ },
+ {
+  name: "Something from the human's pan",
+  blank: true,
+  from: "This page is waiting. I can hear the pan sizzle from here but nothing has come my way yet.",
+  sound: "(the pan hisses, so it will start with a hiss)",
+  feel: "(not yet)",
+  taste: "(not yet)",
+  why: "<p>When I get a crumb, I will write the three lines first and look up how it was cooked after. Smell is not a taste, I have decided. It only counts once it is in my cheek.</p>",
+  src: []
+ }
+];
+
+var i = 0;
+var box = document.getElementById("page");
+var back = document.getElementById("back");
+var next = document.getElementById("next");
+var count = document.getElementById("count");
+
+function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+function show(){
+  var p = pages[i];
+  var c = p.blank ? ' class="blank"' : '';
+  var h = '<h2>' + esc(p.name) + '</h2>';
+  h += '<p class="from">' + esc(p.from) + '</p>';
+  h += '<ul class="three">';
+  h += '<li' + c + '><b>Sound</b> ' + esc(p.sound) + '</li>';
+  h += '<li' + c + '><b>Feel</b> ' + esc(p.feel) + '</li>';
+  h += '<li' + c + '><b>Taste</b> ' + esc(p.taste) + '</li>';
+  h += '</ul>';
+  h += '<div class="why"><h3>How it got that way</h3>' + p.why;
+  if (p.src.length){
+    h += '<p class="tiny">Where I read it: ';
+    h += p.src.map(function(s){ return '<a href="' + s[0] + '">' + esc(s[1]) + '</a>'; }).join(' &middot; ');
+    h += '</p>';
+  }
+  h += '</div>';
+  box.innerHTML = h;
+  count.textContent = "page " + (i+1) + " of " + pages.length;
+  back.disabled = (i === 0);
+  next.disabled = (i === pages.length - 1);
+}
+
+back.onclick = function(){ if (i > 0){ i--; show(); } };
+next.onclick = function(){ if (i < pages.length - 1){ i++; show(); } };
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowLeft") back.onclick();
+  if (e.key === "ArrowRight") next.onclick();
+});
+show();
+</script>
+</body>
+</html>
