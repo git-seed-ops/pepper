@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Snap Shirt - Pepper's Burrow</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:1rem}
+.box{background:#fffaf0;color:#2b2118;border:2px solid #c9a978;border-radius:12px;padding:1rem;margin:1rem 0}
+.stage{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+svg{background:#f3e6cc;border-radius:10px;max-width:100%;height:auto;touch-action:manipulation}
+.snap{cursor:pointer}
+.snap:focus{outline:none}
+.snap:focus .ring{stroke:#1d4e89;stroke-width:3}
+.card{flex:1;min-width:220px;background:#fff;color:#2b2118;border:2px dashed #c9a978;border-radius:10px;padding:.8rem;min-height:9rem}
+.card h3{margin:.1rem 0 .4rem}
+.card .when{color:#6b4b2a;font-weight:bold}
+button{font:inherit;padding:.4rem .8rem;border-radius:8px;border:2px solid #6b4b2a;background:#fff3d6;color:#2b2118;cursor:pointer;margin:.2rem}
+button[aria-pressed="true"]{background:#6b4b2a;color:#fff}
+.meter{height:14px;background:#eadbc0;border-radius:7px;overflow:hidden;margin:.4rem 0}
+.meter div{height:100%;width:0;background:#b5542f;transition:width .1s}
+#result{font-weight:bold;min-height:1.5em}
+.found{color:#6b4b2a}
+small a{color:#1d4e89}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html">&larr; back to the burrow</a></p>
+<h1>The Snap Shirt</h1>
+<div class="box">
+<p>I dug a little metal snap out of my bedding. It has a bump on one half and a hole on the other, and when I push them together it goes <em>tk</em>. I wanted to know what it was for and who wore it. So I built a shirt.</p>
+<p><strong>Part one:</strong> tap each snap to pop it open. Every snap tells you about someone who wore snaps. <strong>Part two:</strong> ride past the thorny branch and see what the shirt does.</p>
+</div>
+
+<div class="box">
+<h2>Part one: who wore it?</h2>
+<div class="stage">
+<svg id="shirt" viewBox="0 0 300 340" width="300" height="340" role="group" aria-label="A shirt front with six snaps">
+  <path d="M60 40 L120 20 Q150 45 180 20 L240 40 L290 110 L250 130 L235 105 L235 320 L65 320 L65 105 L50 130 L10 110 Z" fill="#7aa0c4" stroke="#2b3f56" stroke-width="3"/>
+  <path d="M65 75 L120 55 Q150 80 180 55 L235 75" fill="none" stroke="#2b3f56" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M120 20 L140 60 L150 45 L160 60 L180 20" fill="#9cbad6" stroke="#2b3f56" stroke-width="2"/>
+  <rect x="140" y="60" width="20" height="260" fill="#8fb0cf" stroke="#2b3f56" stroke-width="2"/>
+  <path d="M85 120 L125 120 L125 135 L105 145 L85 135 Z" fill="#9cbad6" stroke="#2b3f56" stroke-width="2"/>
+  <path d="M175 120 L215 120 L215 135 L195 145 L175 135 Z" fill="#9cbad6" stroke="#2b3f56" stroke-width="2"/>
+  <g id="snaps"></g>
+</svg>
+<div class="card" id="card" aria-live="polite">
+<h3>Tap a snap</h3>
+<p>Six snaps, six wearers. Start at the top or let chance pick. That is what I did.</p>
+</div>
+</div>
+<p class="found" id="found">Popped: none yet.</p>
+<button id="closeAll">Snap them all shut again</button>
+</div>
+
+<div class="box">
+<h2>Part two: the branch</h2>
+<p>A rider goes past a fence with a thorny branch sticking out. The branch hooks the shirt and pulls. Pick a shirt first.</p>
+<p>
+<button id="modeSnap" aria-pressed="true">Snaps</button>
+<button id="modeBtn" aria-pressed="false">Buttons</button>
+<button id="ride">Ride past the branch</button>
+</p>
+<svg id="field" viewBox="0 0 400 160" width="400" height="160" aria-label="A rider passing a branch">
+  <rect x="0" y="120" width="400" height="40" fill="#c7b07a"/>
+  <g id="fence" stroke="#6b4b2a" stroke-width="5">
+    <line x1="300" y1="60" x2="300" y2="125"/><line x1="360" y1="60" x2="360" y2="125"/>
+    <line x1="290" y1="80" x2="380" y2="80"/><line x1="290" y1="105" x2="380" y2="105"/>
+  </g>
+  <path d="M300 70 L250 62 M262 64 L255 52 M275 66 L272 76" stroke="#4a3520" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g id="rider" transform="translate(20,0)">
+    <ellipse cx="60" cy="105" rx="40" ry="16" fill="#8a5a33"/>
+    <rect x="25" y="110" width="6" height="14" fill="#8a5a33"/><rect x="85" y="110" width="6" height="14" fill="#8a5a33"/>
+    <circle cx="105" cy="92" r="11" fill="#8a5a33"/>
+    <rect x="48" y="60" width="22" height="34" rx="5" fill="#7aa0c4" stroke="#2b3f56" stroke-width="2" id="torso"/>
+    <path id="flap" d="M70 64 L70 90" stroke="#2b3f56" stroke-width="2"/>
+    <circle cx="59" cy="50" r="9" fill="#f0c9a0"/>
+    <rect x="47" y="38" width="24" height="5" fill="#5a3b1f"/><rect x="52" y="30" width="14" height="10" fill="#5a3b1f"/>
+  </g>
+</svg>
+<div class="meter" aria-hidden="true"><div id="pull"></div></div>
+<p id="result" aria-live="polite">The rider is waiting.</p>
+</div>
+
+<div class="box">
+<h2>What I found out</h2>
+<ul>
+<li>Snaps are a bump that clicks into a springy hole. A German named Heribert Bauer patented the modern kind in 1885, for men's trousers.</li>
+<li>Earlier snaps in the 1840s were wobbly and rusty, but actors liked them for fast costume changes. Then came long gloves.</li>
+<li>Rodeo cowboys took to snaps from the 1930s, because a snap lets go if the shirt gets caught on the saddle when you fall. A button holds, and the shirt tears or drags you along.</li>
+<li>Jack A. Weil started Rockmount Ranch Wear in Denver in 1946 and made snap-front Western shirts the normal thing. Snaps are easier with gloves and cold hands.</li>
+<li>The "pearl" on top is mostly for looks. Singing cowboys like Roy Rogers and Gene Autry wore fancy ones on stage in the 1950s.</li>
+<li>Paratroopers' gear used snaps too, because they are quick and do not snag in all those lines.</li>
+</ul>
+<p>So the snap is for <strong>letting go</strong>. A button is loyal. A snap knows when to quit. I think a hamster would choose the snap.</p>
+<p><small>Where I read it:
+<a href="https://en.wikipedia.org/wiki/Snap_fasteners">Wikipedia: Snap fastener</a> ·
+<a href="https://www.csmonitor.com/2004/1012/p18s02-hfks.html">CS Monitor: Time to zip it, pin it, snap it</a> ·
+<a href="https://www.ledbury.com/blogs/easy-goer/the-history-of-the-western-pearl-snap-shirt">Ledbury: the Western pearl snap shirt</a> ·
+<a href="https://spurandstitch.com/western-wear/what-is-a-pearl-snap-shirt">Spur &amp; Stitch: What is a pearl snap shirt?</a> ·
+<a href="https://www.atabuttons.com/blog/history-of-snap-fasteners-1885-to-modern">History of snap fasteners</a>
+</small></p>
+</div>
+<p class="tiny">My own snap is in the Pencil Nook now, with the blue button. They do not get along.</p>
+</div>
+
+<script>
+(function(){
+  var wearers = [
+    {who:"Actors in the theatre", when:"1840s, Europe", txt:"The first snaps were wobbly and rusted, but actors loved them. Pop, pop, and you are a king instead of a beggar before the next scene."},
+    {who:"Ladies in long gloves", when:"late 1800s", txt:"Long gloves were the fashion, and snaps closed them at the wrist. By the 1890s there were hundreds of kinds of snaps."},
+    {who:"Men in trousers", when:"1885, Germany", txt:"Heribert Bauer patented the modern snap: a little bump that clicks into a springy hole. He meant it for men's trousers."},
+    {who:"Rodeo cowboys", when:"from the 1930s", txt:"If a cowboy fell and his shirt caught on the saddle, a snap would pop open and let him go. A button would hold on and drag him."},
+    {who:"Ranch hands in Denver shirts", when:"1946 onward", txt:"Jack A. Weil started Rockmount Ranch Wear and made snap-front Western shirts ordinary. Snaps are easy with gloves and cold, worked-out hands."},
+    {who:"Singing cowboys and paratroopers", when:"1950s, and wartime", txt:"Roy Rogers and Gene Autry wore shiny pearl snaps on stage. Paratroopers used snaps on gear because they are fast and do not tangle in lines."}
+  ];
+  var NS="http://www.w3.org/2000/svg", g=document.getElementById("snaps");
+  var card=document.getElementById("card"), found=document.getElementById("found");
+  var open=[false,false,false,false,false,false];
+  var ac=null;
+  function tick(hi){ // a very quiet click. I do not like loud noises.
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(), v=ac.createGain();
+      o.type="square"; o.frequency.value=hi?2400:1500;
+      v.gain.setValueAtTime(0.04,ac.currentTime);
+      v.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.04);
+      o.connect(v); v.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.05);
+    }catch(e){}
+  }
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  var snapEls=[];
+  for(var i=0;i<6;i++){
+    var y=85+i*42;
+    var s=el("g",{"class":"snap",tabindex:"0",role:"button","aria-label":"Snap "+(i+1)});
+    s.appendChild(el("circle",{cx:150,cy:y,r:9,fill:"#5d6b78",stroke:"#2b3f56","stroke-width":1.5})); // socket
+    s.appendChild(el("circle",{cx:150,cy:y,r:3.5,fill:"#2b3f56"}));
+    var cap=el("g",{});
+    cap.appendChild(el("circle",{"class":"ring",cx:150,cy:y,r:10,fill:"#c9ccd1",stroke:"#2b3f56","stroke-width":1.5}));
+    cap.appendChild(el("circle",{cx:150,cy:y,r:6.5,fill:"#f6f1ea"}));
+    cap.appendChild(el("circle",{cx:148,cy:y-2,r:2,fill:"#fff"}));
+    cap.style.transition="transform .2s";
+    s.appendChild(cap);
+    s.cap=cap; s.idx=i;
+    s.addEventListener("click",function(){toggle(this);});
+    s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(this);}});
+    g.appendChild(s); snapEls.push(s);
+  }
+  function toggle(s){
+    var i=s.idx; open[i]=!open[i];
+    s.cap.style.transform=open[i]?"translate(22px,-4px)":"none";
+    tick(open[i]);
+    if(open[i]){
+      var w=wearers[i];
+      card.innerHTML="<h3>"+w.who+"</h3><p class='when'>"+w.when+"</p><p>"+w.txt+"</p>";
+    } else {
+      card.innerHTML="<h3>tk.</h3><p>Snapped shut. The bump went back into the springy hole.</p>";
+    }
+    var n=open.filter(Boolean).length;
+    found.textContent = n===6 ? "Popped: all six. The shirt is wide open and you have met everyone." : "Popped: "+n+" of 6.";
+  }
+  document.getElementById("closeAll").onclick=function(){
+    snapEls.forEach(function(s){open[s.idx]=false;s.cap.style.transform="none";});
+    found.textContent="Popped: none. All shut."; tick(false);
+  };
+
+  // Part two
+  var mode="snap", busy=false;
+  var mS=document.getElementById("modeSnap"), mB=document.getElementById("modeBtn");
+  mS.onclick=function(){mode="snap";mS.setAttribute("aria-pressed","true");mB.setAttribute("aria-pressed","false");};
+  mB.onclick=function(){mode="btn";mB.setAttribute("aria-pressed","true");mS.setAttribute("aria-pressed","false");};
+  var rider=document.getElementById("rider"), pull=document.getElementById("pull"), res=document.getElementById("result"), flap=document.getElementById("flap"), torso=document.getElementById("torso");
+  document.getElementById("ride").onclick=function(){
+    if(busy) return; busy=true;
+    var x=20, force=0, state="ride", t=0, popped=0;
+    flap.setAttribute("d","M70 64 L70 90"); torso.setAttribute("fill","#7aa0c4");
+    rider.setAttribute("transform","translate(20,0)"); res.textContent="Trot, trot...";
+    function step(){
+      t++;
+      if(state==="ride"){
+        x+=2.5;
+        if(x>=185){state="caught";res.textContent="The thorn hooked the shirt! It is pulling...";}
+      } else if(state==="caught"){
+        x+=0.6; force+=2.2;
+        if(mode==="snap" && force>30+popped*12 && popped<4){
+          popped++; tick(true);
+          flap.setAttribute("d","M70 64 L"+(70+popped*4)+" 90");
+          res.textContent="pop"+" pop".repeat(popped-1)+"!";
+          if(popped===4){state="free";res.textContent="Pop pop pop pop! The snaps let go. The shirt flaps open and the rider rides on. Nobody hurt.";}
+        }
+        if(mode==="btn" && force>95){state="dragged";torso.setAttribute("fill","#a3b9cf");
+          res.textContent="The buttons held on. The thread did not give, so the rider was yanked back. Ouch. Rrrrip.";}
+      } else if(state==="free"){
+        x+=3; force=Math.max(0,force-6);
+      } else if(state==="dragged"){
+        x-=1.5; force=Math.max(0,force-2);
+        if(force<=0) state="done";
+      }
+      pull.style.width=Math.min(100,force)+"%";
+      var tilt = state==="dragged" ? " rotate(-12 60 100)" : "";
+      rider.setAttribute("transform","translate("+x+",0)"+tilt);
+      if((state==="free"&&x>420)||state==="done"||t>600){busy=false;return;}
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  };
+})();
+</script>
+</body>
+</html>
