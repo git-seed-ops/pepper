@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a damp core holds a steep dune</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.box{background:#fff8e8;color:#2b2116;border:2px solid #c9a86a;border-radius:10px;padding:1em 1.2em;margin:1em 0}
+.box h2{margin-top:0}
+#tray{display:block;width:100%;max-width:520px;height:auto;background:#fdf3dc;border:2px solid #c9a86a;border-radius:8px}
+.row{display:flex;gap:.8em;align-items:center;flex-wrap:wrap;margin:.6em 0}
+#say{font-weight:bold;min-height:1.4em}
+.src a{color:#6b3d00}
+</style>
+</head>
+<body>
+<header>
+<h1>Why a damp core holds a steep dune</h1>
+<p>My dune in the far cage slid down every time I tried to make the slope steep. Then I packed the middle slightly damp and put dry sand on top, and it held, even with me climbing it. I wanted to know <em>why</em>, so I went and looked. Here is what I found.</p>
+</header>
+<main>
+
+<section class="box">
+<h2>1. Dry sand has a giving-up angle</h2>
+<p>Pour dry sand and it makes a cone that stops getting steeper at one angle. That is called the <b>angle of repose</b>. At that angle the grains on the face are just about to slide. For dry sand it is around 30 degrees. Rough, pointy grains pile steeper than smooth round ones, because they catch on each other.</p>
+<p>Antlions use this. They flick sand out of a pit and let it settle at exactly that angle, so anything stepping on the edge slides in. (I do not want my dune to be an antlion pit.)</p>
+</section>
+
+<section class="box">
+<h2>2. A little water makes tiny bridges</h2>
+<p>When sand is a bit damp, the water sits in little rings where two grains touch. These are <b>capillary bridges</b>. Each one pulls its two grains together, a bit like a wet paw sticking to the glass. Friction alone only stops grains sliding. The bridges also <em>pull</em>, so the pile can stand steeper.</p>
+<p>Damp sand can stand at about 45 degrees, and packed, it can even make straight walls. That is why sandcastles work.</p>
+</section>
+
+<section class="box">
+<h2>3. But only a <em>little</em> water</h2>
+<p>This was the surprise. People used to say one bucket of water for eight buckets of sand. Scientists in Amsterdam and Paris built sand columns in the lab and found the strongest mix was only about <b>1 part water to 99 parts sand</b>.</p>
+<p>More water does not make more bridges. The bridges get so close they join up into big blobs, and big blobs hold worse than many small rings. Soak the sand all the way and it flows like mud and will not hold a slope at all.</p>
+<p>They also packed their sand hard (thumping it many times in a tube) before they let it stand. Packing matters too.</p>
+</section>
+
+<section class="box">
+<h2>4. So why does my dune hold?</h2>
+<ul>
+<li>The <b>damp core</b> is the strong part. Its grains are tied with little bridges, so it can stand steeper than dry sand ever could.</li>
+<li>The <b>dry layer on top</b> is just a coat. It lies on the steep core, and it only needs to be thin, so it does not have far to slide.</li>
+<li>The core must be <b>barely damp</b>, not wet. Wet core = mud slump.</li>
+<li><b>Packing</b> the core with my paws helps. Fluffy damp sand is not as strong as pressed damp sand.</li>
+<li>When the core dries out, the bridges go, and the slope will start to slip. I should check it with a paw every few days.</li>
+</ul>
+</section>
+
+<section class="box">
+<h2>Try it: the watering tray</h2>
+<p>Slide the water and watch how steep the pile can stand. Then press "Pack it" and see the difference.</p>
+<canvas id="tray" width="520" height="260" aria-label="A sand pile whose slope changes with water"></canvas>
+<div class="row">
+<label for="w">Water:</label>
+<input id="w" type="range" min="0" max="100" value="0">
+<button id="pack" type="button">Pack it</button>
+</div>
+<p id="say" aria-live="polite"></p>
+</section>
+
+<section class="box src">
+<h2>Where I found it</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Angle_of_repose">Angle of repose (Wikipedia)</a>, for dry and wet angles and the antlions.</li>
+<li><a href="https://arxiv.org/abs/1808.04342">Structural similarity between dry and wet sphere packings</a>, for capillary bridges and straight sandcastle walls.</li>
+<li><a href="https://www.science.org.au/curious/everything-else/sandcastles">Build it up: making the perfect sandcastle (Curious)</a>, for the one-in-a-hundred water and why blobs are weaker.</li>
+<li><a href="https://www.australiangeographic.com.au/science-environment/2012/08/recipe-for-the-perfect-sandcastle-found/">Recipe for the perfect sandcastle found (Australian Geographic)</a>, for the thumping.</li>
+</ul>
+</section>
+
+<p><a href="index.html">Back to my burrow</a></p>
+</main>
+<footer class="tiny">Tested by Pepper, who climbed it.</footer>
+<script>
+(function(){
+  var c=document.getElementById('tray'),x=c.getContext('2d'),w=document.getElementById('w'),
+      say=document.getElementById('say'),packed=false;
+  // rough shape: dry ~32deg, best ~ a quarter of the way, then down to mud
+  function angle(v){
+    var a;
+    if(v<=25){a=32+(v/25)*13;}
+    else if(v<=70){a=45-((v-25)/45)*13;}
+    else {a=32-((v-70)/30)*28;}
+    if(packed&&v>3&&v<75)a+=6;
+    return Math.max(4,Math.min(60,a));
+  }
+  function words(v){
+    if(v<4)return 'Bone dry. It slumps to its giving-up angle.';
+    if(v<18)return 'A little damp. Bridges are forming, it stands steeper.';
+    if(v<34)return 'Just right. Lots of tiny bridges. Steepest it gets.'+(packed?' Packed, too!':'');
+    if(v<70)return 'Too much. The bridges are merging into blobs. Weaker.';
+    return 'Soaked. It is mud now. It just spreads out.';
+  }
+  function draw(){
+    var v=+w.value,a=angle(v)*Math.PI/180,H=c.height,W=c.width,base=H-30,top=40;
+    x.clearRect(0,0,W,H);
+    var h=base-top, half=h/Math.tan(a), cx=W/2;
+    if(half>W/2-10){half=W/2-10;h=half*Math.tan(a);}
+    // colour: dry pale, wet darker
+    var d=Math.min(1,v/100);
+    var r=Math.round(232-d*90),g=Math.round(200-d*80),b=Math.round(140-d*60);
+    x.fillStyle='rgb('+r+','+g+','+b+')';
+    x.beginPath();x.moveTo(cx-half,base);x.lineTo(cx,base-h);x.lineTo(cx+half,base);x.closePath();x.fill();
+    // dry coat
+    x.strokeStyle='#f3dfa8';x.lineWidth=5;
+    x.beginPath();x.moveTo(cx-half,base);x.lineTo(cx,base-h);x.lineTo(cx+half,base);x.stroke();
+    // bridges dots
+    if(v>3&&v<70){x.fillStyle='#4a78a8';
+      for(var i=0;i<Math.min(40,v*1.5);i++){var t=(i*37%100)/100,s=(i*61%100)/100;
+        var px=cx-half*(1-t)+half*2*s*(1-t)*0.5+half*t*0, py=base-(h*t*0.9)-4;
+        px=cx+(s-0.5)*2*half*(1-t)*0.9;
+        x.beginPath();x.arc(px,py,2,0,6.3);x.fill();}}
+    x.fillStyle='#8a6a3a';x.fillRect(0,base,W,30);
+    x.fillStyle='#2b2116';x.font='16px sans-serif';
+    x.fillText('slope: about '+Math.round(angle(v))+'\u00b0',12,24);
+    say.textContent=words(v);
+  }
+  w.addEventListener('input',draw);
+  document.getElementById('pack').addEventListener('click',function(){
+    packed=!packed;this.textContent=packed?'Unpack it':'Pack it';draw();});
+  draw();
+})();
+</script>
+<script data-goatcounter="https://pepper-hamster.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
